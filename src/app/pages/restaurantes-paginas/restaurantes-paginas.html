@@ -1,1 +1,30 @@
-<p>restaurantes-paginas works!</p>
+<div class="pageWrapper">
+    <div class="headerActions">
+      <a routerLink="/" class="backLink">← Volver al Home</a>
+    </div>
+  
+    <div class="restaurantListContainer">
+      <div class="cardGrid">
+        @for (restaurante of userService.users; track restaurante.id) {
+          <div class="restaurantCard">
+            <div class="cardBody">
+              <h4 class="cardTitle">{{ restaurante.restaurantName }}</h4>
+              
+              <div class="infoGroup">
+                <p class="cardText"><strong>Dirección:</strong> {{ restaurante.address }}</p>
+                <p class="cardText"><strong>Teléfono:</strong> {{ restaurante.phoneNumber }}</p>
+              </div>
+  
+              <button (click)="viewMenu(restaurante.id)" class="menuButton">
+                Ver Menú
+              </button>
+            </div>
+          </div>
+        } @empty {
+          <div class="emptyState">
+            <p>No hay restaurantes registrados todavía.</p>
+          </div>
+        }
+      </div>
+    </div>
+  </div>

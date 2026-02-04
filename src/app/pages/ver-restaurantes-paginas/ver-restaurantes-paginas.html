@@ -1,1 +1,68 @@
-<p>ver-restaurantes-paginas works!</p>
+<div class="dashboardContainer">
+
+    <section class="card restaurantCard">
+      <div class="cardHeader">
+        <h1 class="restaurantTitle">Mi Restaurante</h1>
+  
+        <div class="cardActions">
+          <button class="iconButton edit" routerLink="/perfiles/edit">✏️</button>
+          <button class="iconButton delete" (click)="deleteUser(user()?.id!)">🗑️</button>
+        </div>
+      </div>
+  
+      <div class="restaurantData">
+        <div class="dataItem">
+          <span class="label">Dueño</span>
+          <span class="value">{{ user()?.firstName }} {{ user()?.lastName }}</span>
+        </div>
+  
+        <div class="dataItem">
+          <span class="label">Dirección</span>
+          <span class="value">{{ user()?.address }}</span>
+        </div>
+  
+        <div class="dataItem">
+          <span class="label">Teléfono</span>
+          <span class="value">{{ user()?.phoneNumber }}</span>
+        </div>
+      </div>
+    </section>
+  
+    <section class="card sectionCard accent">
+      <div class="cardHeader">
+        <h2>Categorías</h2>
+        <button class="primaryButton" [routerLink]="['/categoria-pagina/edit', 'nuevo']">+ Nueva Categoría</button>
+      </div>
+  
+      @for (cat of categories(); track cat.id) {
+        <div class="listItem">
+          <span class="itemName">{{ cat.name }}</span>
+          <button class="smallLink" (click)="deleteCategory(cat.id)">Eliminar</button>
+        </div>
+      } @empty {
+        <p class="emptyText">Todavía no creaste categorías.</p>
+      }
+    </section>
+  
+    <section class="card sectionCard">
+      <div class="cardHeader">
+        <h2>Productos</h2>
+        <button class="primaryButton" [routerLink]="['/productos/edit', 'nuevo']">+ Nuevo Producto</button>
+      </div>
+  
+      @for (prod of products(); track prod.id) {
+        <div class="listItem">
+          <span class="itemName">{{ prod.name }} - {{ prod.price | currency }}</span>
+          <button class="smallLink" (click)="deleteProduct(prod.id)">Eliminar</button>
+        </div>
+      } @empty {
+        <p class="emptyText">Aún no hay productos cargados.</p>
+      }
+    </section>
+  
+    <div class="dashboardFooter">
+      <button class="outlineButton" routerLink="/">⬅ Volver</button>
+      <button class="dangerButton" routerLink="/login">Cerrar sesión</button>
+    </div>
+  
+  </div>

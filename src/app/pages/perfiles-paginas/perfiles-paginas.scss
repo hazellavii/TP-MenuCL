@@ -1,0 +1,116 @@
+.configContainer {
+    width: 100%;
+    min-height: 100vh;
+    background-color: #D6D2CB; 
+    padding: 40px 20px;
+    font-family: sans-serif;
+  }
+  
+  .contentWrapper {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+  }
+  
+  .infoCard {
+    background-color: #FFFFFF;
+    border-radius: 30px; 
+    padding: 35px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    position: relative;
+    overflow: hidden;
+  
+    &.sideLine::before {
+      content: "";
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 6px;
+      background-color: #8B5CF6; 
+    }
+  }
+  
+  .headerRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+  }
+  
+  .cardTitle, .sectionTitle {
+    color: #7C4DFF; 
+    font-size: 28px;
+    margin: 0;
+  }
+  
+  .infoGrid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  
+  .infoLabel {
+    display: block;
+    font-size: 13px;
+    color: #999;
+    margin-bottom: 5px;
+  }
+  
+  .infoValue {
+    font-size: 16px;
+    font-weight: bold;
+    color: #333;
+  }
+  
+  .primaryButton {
+    background-color: #8B5CF6;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 12px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  
+  .listCenter {
+    text-align: center;
+    padding: 40px 0;
+    color: #888;
+    font-style: italic;
+  }
+  
+  .iconButton {
+    background: #F3E5F5;
+    border: none;
+    border-radius: 8px;
+    padding: 8px;
+    margin-left: 8px;
+    cursor: pointer;
+    &.danger { background: #FFEBEE; }
+  }
+  
+  .bottomActions {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+  }
+  
+  .btnVolver {
+    background: #B39DDB;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  
+  .btnCerrar {
+    background: #EF5350;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  

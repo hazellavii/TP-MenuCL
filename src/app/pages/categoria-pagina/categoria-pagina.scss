@@ -1,0 +1,113 @@
+.formContainer {
+    display: flex;
+    flex-direction: column;
+    background-color: #F7F5F2;
+    padding: 40px;
+    border-radius: 20px;
+    max-width: 500px;
+    margin: 40px auto;
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.1);
+  }
+  
+  .formTitle {
+    color: #2E2E2E;
+    text-align: center;
+    margin-bottom: 30px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 26px;
+    font-weight: 600;
+  }
+  
+  .mainForm {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .inputGroup {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 25px;
+  }
+  
+  .inputLabel {
+    color: #666;
+    margin-bottom: 10px;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  
+  .inputField {
+    background-color: #FFFFFF;
+    border: 1px solid #CCC;
+    color: #2E2E2E;
+    padding: 14px 16px;
+    border-radius: 10px;
+    font-size: 15px;
+    outline: none;
+    transition: border 0.2s ease, box-shadow 0.2s ease;
+  }
+  
+  .inputField:focus {
+    border-color: #A895D6;
+    box-shadow: 0 0 0 2px rgba(168, 149, 214, 0.3);
+  }
+  
+  .errorMessage {
+    color: #E57373;
+    font-size: 13px;
+    margin-top: 6px;
+  }
+  
+  .globalError {
+    color: #E57373;
+    text-align: center;
+    margin-bottom: 20px;
+    font-weight: 500;
+  }
+  
+  .actionButtons {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 15px;
+    gap: 15px;
+  }
+  
+  .saveButton {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #A895D6;
+    color: #FFFFFF;
+    border: none;
+    padding: 14px 24px;
+    border-radius: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    flex-grow: 1;
+    font-size: 16px;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+  }
+  
+  .saveButton:hover:not(:disabled) {
+    background-color: #8F7CC2;
+    transform: scale(1.03);
+  }
+  
+  .saveButton:disabled {
+    background-color: #C9C3DD;
+    cursor: not-allowed;
+  }
+  
+  .cancelButton {
+    color: #8F7CC2;
+    text-decoration: none;
+    font-size: 15px;
+    padding: 10px;
+    font-weight: 500;
+  }
+  
+  .cancelButton:hover {
+    text-decoration: underline;
+  }
+  

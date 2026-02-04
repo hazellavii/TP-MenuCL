@@ -1,0 +1,54 @@
+.pageWrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    min-height: 100vh;
+    background-color: #D6D2CB; 
+  }
+  
+  .mainCard {
+    background-color: #FFFFFF;
+    padding: 50px 40px;
+    border-radius: 40px; 
+    width: 100%;
+    max-width: 400px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    text-align: center;
+  }
+  
+  .mainTitle {
+    color: #8B5CF6; 
+    font-family: 'Poppins', sans-serif;
+    font-size: 32px;
+    font-weight: 600;
+    margin-bottom: 40px;
+  }
+  
+  .buttonGrid {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  
+  .menuButton {
+    background-color: #A895D6; 
+    color: #FFFFFF;
+    border: none;
+    padding: 18px;
+    font-size: 16px;
+    font-weight: 500;
+    border-radius: 15px;
+    cursor: pointer;
+    width: 100%;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+  
+    &:hover {
+      background-color: #8B5CF6; 
+      transform: translateY(-2px);
+    }
+  
+    &:active {
+      transform: scale(0.98); 
+    }
+  }

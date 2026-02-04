@@ -1,0 +1,156 @@
+.dashboardContainer {
+    min-height: 100vh;
+    background: #d7d2cb;
+    padding: 40px 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 35px;
+    font-family: 'Inter', sans-serif;
+  }
+  
+  .card {
+    background: #ffffff;
+    border-radius: 22px;
+    padding: 30px 35px;
+    box-shadow: 0 18px 35px rgba(0, 0, 0, 0.15);
+  }
+  
+  .sectionCard.accent {
+    position: relative;
+  }
+  
+  .sectionCard.accent::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 20px;
+    bottom: 20px;
+    width: 6px;
+    background: #8b6cfb;
+    border-radius: 8px;
+  }
+  
+  .cardHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+  }
+  
+  .restaurantTitle {
+    font-size: 28px;
+    font-weight: 700;
+    color: #8b6cfb;
+  }
+  
+  .cardActions {
+    display: flex;
+    gap: 12px;
+  }
+  
+  .iconButton {
+    border: none;
+    background: #f1f0ff;
+    padding: 10px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 16px;
+  }
+  
+  .iconButton.delete {
+    background: #ffeaea;
+  }
+  
+  .restaurantData {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 30px;
+  }
+  
+  .dataItem {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  
+  .label {
+    font-size: 13px;
+    color: #7a7a7a;
+  }
+  
+  .value {
+    font-size: 17px;
+    font-weight: 600;
+    color: #333;
+  }
+  
+  .primaryButton {
+    background: #8b6cfb;
+    border: none;
+    color: white;
+    padding: 10px 18px;
+    border-radius: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  
+  .primaryButton:hover {
+    opacity: 0.9;
+  }
+  
+  .outlineButton {
+    background: transparent;
+    border: 2px solid #8b6cfb;
+    color: #8b6cfb;
+    padding: 12px 22px;
+    border-radius: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  
+  .dangerButton {
+    background: #ef4444;
+    border: none;
+    color: white;
+    padding: 12px 22px;
+    border-radius: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  
+  .emptyText {
+    text-align: center;
+    color: #7a7a7a;
+    font-style: italic;
+    padding: 30px 0;
+  }
+  
+  
+  .dashboardFooter {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+  }
+
+.listItem {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid #f0f0f0;
+  }
+  
+  .itemName {
+    font-weight: 500;
+    color: #444;
+  }
+  
+  .smallLink {
+    background: none;
+    border: none;
+    color: #ef4444;
+    cursor: pointer;
+    font-size: 13px;
+    text-decoration: underline;
+  }
+  

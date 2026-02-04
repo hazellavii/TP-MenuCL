@@ -1,1 +1,93 @@
-<p>perfiles-paginas works!</p>
+<div class="configContainer">
+    <div class="contentWrapper">
+  
+      @if (cargando) {
+        <div class="loadingState"><p>Cargando...</p></div>
+      } 
+      @else if (user) {
+  
+        <section class="infoCard">
+          <div class="headerRow">
+            <h2 class="cardTitle">Mi Restaurante</h2>
+            <div class="headerActions">
+              <button class="iconButton" routerLink="/perfiles/edit">✏️</button>
+              <button class="iconButton danger" (click)="openDeleteConfirm()">🗑️</button>
+            </div>
+          </div>
+  
+          <div class="infoGrid">
+            <div class="infoItem">
+              <span class="infoLabel">Dueño</span>
+              <span class="infoValue">{{ user.firstName }} {{ user.lastName }}</span>
+            </div>
+            <div class="infoItem">
+              <span class="infoLabel">Dirección</span>
+              <span class="infoValue">{{ user.address || 'Dirección' }}</span>
+            </div>
+            <div class="infoItem">
+              <span class="infoLabel">Teléfono</span>
+              <span class="infoValue">{{ user.phoneNumber || '123456789' }}</span>
+            </div>
+          </div>
+        </section>
+  
+        <section class="infoCard sideLine">
+          <div class="headerRow">
+            <h3 class="sectionTitle">Categorías</h3>
+            <button class="primaryButton" [routerLink]="['/categoria-pagina/edit', 'nuevo']">
+              + Nueva Categoría
+            </button>
+          </div>
+  
+          <div class="listCenter">
+            @for (cat of categories; track cat.id) {
+              <div class="listItem">
+                <span>{{ cat.name }}</span>
+                <button class="smallLink" (click)="deleteCategory(cat.id)">Eliminar</button>
+              </div>
+            } @empty {
+              <p class="emptyMessage">Todavía no creaste categorías.</p> 
+            }
+          </div>
+        </section>
+  
+        <section class="infoCard">
+          <div class="headerRow">
+            <h3 class="sectionTitle">Productos</h3>
+            <button class="primaryButton" [routerLink]="['/productos/edit', 'nuevo']">
+              + Nuevo Producto
+            </button>
+          </div>
+  
+          <div class="listCenter">
+            @for (prod of products; track prod.id) {
+              <div class="listItem">
+                <span>{{ prod.name }}</span>
+                <span>{{ prod.price | currency }}</span>
+              </div>
+            } @empty {
+              <p class="emptyMessage">Aún no hay productos cargados.</p>
+            }
+          </div>
+        </section>
+        
+        <div class="bottomActions">
+          <button class="btnVolver" routerLink="/">⬅ Volver</button>
+          <button class="btnCerrar" (click)="logout()">Cerrar sesión</button>
+        </div>
+  
+      }
+    </div>
+  </div>
+
+  
+  
+
+
+
+
+
+
+
+
+     

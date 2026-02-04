@@ -1,1 +1,77 @@
-<p>register-paginas works!</p>
+<div class="pageWrapper">
+    <div class="registerCard">
+      
+      <h1 class="formTitle">
+        {{ isEditing ? '✏️ Editar Perfil' : 'Registrarse' }}
+      </h1>
+  
+      <form #registerForm="ngForm" (ngSubmit)="register(registerForm)" class="formContent">
+        
+        <div class="inputGrid">
+          <div class="inputGroup">
+            <label class="inputLabel">Restaurante</label>
+            <input name="restaurantName" type="text" required minlength="3"
+                   [ngModel]="userData.restaurantName" class="inputField" placeholder="Nombre">
+          </div>
+  
+          <div class="inputGroup">
+            <label class="inputLabel">Nombre Dueño</label>
+            <input name="firstName" type="text" required
+                   [ngModel]="userData.firstName" class="inputField" placeholder="Tu nombre">
+          </div>
+  
+          <div class="inputGroup">
+            <label class="inputLabel">Apellido</label>
+            <input name="lastName" type="text" required
+                   [ngModel]="userData.lastName" class="inputField" placeholder="Tu apellido">
+          </div>
+  
+          <div class="inputGroup">
+            <label class="inputLabel">Teléfono</label>
+            <input name="phoneNumber" type="text" required minlength="4"
+                   [ngModel]="userData.phoneNumber" class="inputField" placeholder="Ej: 123456">
+          </div>
+        </div>
+  
+        <div class="inputGroup">
+          <label class="inputLabel">Dirección</label>
+          <input name="address" type="text" required
+                 [ngModel]="userData.address" class="inputField" placeholder="Calle 123">
+        </div>
+  
+        <hr class="divider">
+        <p class="noteText">
+          {{ isEditing ? 'Confirmar contraseña para guardar:' : 'Crea tu acceso:' }}
+        </p>
+  
+        <div class="inputGrid">
+          <div class="inputGroup">
+            <input name="password" type="password" required minlength="4"
+                   [ngModel]="userData.password" class="inputField" placeholder="Contraseña">
+          </div>
+          <div class="inputGroup">
+            <input name="password2" type="password" required
+                   [ngModel]="userData.password2" class="inputField" placeholder="Repetir">
+          </div>
+        </div>
+  
+        @if (errorRegister) {
+          <p class="errorMessage">⚠️ Revisa los datos ingresados.</p>
+        }
+  
+        <button type="submit" [disabled]="registerForm.invalid || isLoading" class="submitButton">
+          @if(isLoading){ <app-spinner></app-spinner> }
+          {{ isEditing ? 'Guardar Cambios' : 'Crear Cuenta' }}
+        </button>
+  
+        <div class="footerActions">
+          @if(!isEditing){
+            <p class="loginText">¿Ya tenés cuenta? <a routerLink="/login" class="linkText">Inicia sesión</a></p>
+          } @else {
+            <a routerLink="/perfiles" class="cancelLink">← Cancelar y Volver</a>
+          }
+        </div>
+  
+      </form>
+    </div>
+  </div>

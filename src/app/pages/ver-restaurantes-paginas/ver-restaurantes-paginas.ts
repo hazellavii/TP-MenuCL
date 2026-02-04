@@ -1,21 +1,28 @@
-import { Component, inject, OnInit, signal, computed } from '@angular/core';
-import { Router, ActivatedRoute } from '@angular/router';
-import { CommonModule } from '@angular/common';
-import { User } from '../../interfaces/user';
-import { Category } from '../../interfaces/Category';
-import { Product } from '../../interfaces/product';
-import { UsersService } from '../../service/user-service';
-import { ProductService } from '../../service/product-service';
-import { CategoriesService } from '../../service/category-service';
+import { CommonModule } from "@angular/common";
+import { Component, OnInit, inject, signal } from "@angular/core"; 
+import { ActivatedRoute, Router, RouterModule } from "@angular/router";
+
+import { Product } from "../../interfaces/product";
+import { User } from "../../interfaces/user";
+import { CategoriesService } from "../../services/category-service";
+import { UsersService } from "../../services/user-service";
+import { Category } from "../../interfaces/category";
+import { ProductService } from "../../services/product-service";
 
 @Component({
   selector: 'app-ver-restaurante',
   standalone: true,
-  imports: [CommonModule],
-  templateUrl: './ver-restaurante.html',
-  styleUrl: './ver-restaurante.scss',
+  imports: [CommonModule, RouterModule],
+  templateUrl: './ver-restaurantes-paginas.html',
+  styleUrl: './ver-restaurantes-paginas.scss',
 })
 export class VerRestaurante implements OnInit {
+logout: any;
+deleteProduct: any;
+deleteCategory: any;
+deleteUser(arg0: number) {
+throw new Error('Method not implemented.');
+}
   
   private route = inject(ActivatedRoute);
   private router = inject(Router);
@@ -29,8 +36,7 @@ export class VerRestaurante implements OnInit {
   categories = signal<Category[]>([]);
   selectedCategoryId = signal<number | null>(null);
 
- 
-  filteredProducts = computed(() => {
+  get filteredProducts() {
     const selectedId = this.selectedCategoryId();
     const currentProducts = this.products();
 
@@ -38,15 +44,14 @@ export class VerRestaurante implements OnInit {
       return currentProducts; 
     }
     return currentProducts.filter(p => p.categoryId === selectedId);
-  });
+  }
+  
 
   async ngOnInit() {
     const idParam = this.route.snapshot.paramMap.get('idRestaurant');
 
     if (idParam) {
       const id = Number(idParam); 
-  
- 
       if (!isNaN(id)) {
         await this.loadData(id);
       } else {
@@ -61,9 +66,7 @@ export class VerRestaurante implements OnInit {
 
   async loadData(id: number) {
     this.isLoading.set(true);
-
     try {
-
       let restaurantUser = this.usersService.users.find(r => r.id === id);
       
       if (!restaurantUser) {
@@ -71,10 +74,8 @@ export class VerRestaurante implements OnInit {
       }
       this.user.set(restaurantUser);
 
-
       const prods = await this.restaurantService.getProductbyrestaurant(id);
       this.products.set(prods || []);
-
 
       await this.categoriesService.getCategoriesByRestaurant(id);
       this.categories.set(this.categoriesService.categories());
@@ -82,11 +83,9 @@ export class VerRestaurante implements OnInit {
     } catch (error) {
       console.error("Error cargando el menú del restaurante:", error);
     } finally {
-    
       this.isLoading.set(false);
     }
   }
-
 
   selectCategory(categoryId: number | null) {
     this.selectedCategoryId.set(categoryId);

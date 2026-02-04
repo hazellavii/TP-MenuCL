@@ -1,6 +1,7 @@
-import { inject, Injectable, signal } from '@angular/core';
-import { AuthService } from './auth-service';
-import { Category, NewCategory, UpdateCategoryRequestDto } from '../interfaces/Category';
+import { Injectable, inject, signal } from "@angular/core";
+import { Category, NewCategory, UpdateCategoryRequestDto } from "../interfaces/category";
+import { AuthService } from "./auth-service";
+
 
 @Injectable({
   providedIn: 'root'

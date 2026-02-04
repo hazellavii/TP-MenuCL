@@ -1,5 +1,5 @@
-import { Component } from '@angular/core';
-
+import { Component, inject } from '@angular/core';
+import {Router} from '@angular/router'
 @Component({
   selector: 'app-home',
   imports: [],
@@ -7,5 +7,21 @@ import { Component } from '@angular/core';
   styleUrl: './home.scss',
 })
 export class Home {
+  router= inject(Router);
+  
+  Login() {
+    this.router.navigate(['/login'])
+  }
 
+  VerRestaurantes(){
+    this.router.navigate(['/restaurante'])
+  }
+
+  Register(){
+    this.router.navigate(['/register'])
+  }
+
+  Home(){
+    this.router.navigate(['/home'])
+  }
 }
